@@ -12,12 +12,12 @@
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.2",
     "@tsconfig/svelte": "^5.0.9",
-    "@types/node": "^26.6.7",
+    "@types/node": "^26.6.11",
     "@types/sortablejs": "^1.15.9",
-    "svelte": "^5.59.1",
-    "svelte-check": "^4.7.8",
+    "svelte": "^5.59.2",
+    "svelte-check": "^4.7.9",
     "typescript": "^6.0.3",
-    "vite": "^8.3.8"
+    "vite": "^8.4.0"
   },
   "dependencies": {
     "sortablejs": "^1.15.7"
