@@ -178,6 +178,8 @@ const check = (name, ok, extra = '') => { console.log((ok ? 'PASS ' : 'FAIL ') +
   await page.keyboard.press('e');
   await page.getByRole('dialog').waitFor();
   await reachesEverything('the app details');
+  await page.getByRole('tab', { name: /Status check/ }).click();
+  await reachesEverything('the status check tab');
   await page.getByRole('switch', { name: /Check if this app is online/ }).click();
   await reachesEverything('the app details with status checks on');
   await page.keyboard.press('Escape');
