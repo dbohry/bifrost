@@ -44,6 +44,7 @@
     {#if isAdmin}
       <a href="/settings/users" use:link aria-current={section === 'users' ? 'page' : undefined}>Users</a>
     {/if}
+    <a href="https://github.com/dbohry/bifrost/issues" target="_blank" rel="noopener noreferrer">Report an issue ↗</a>
   </nav>
 
   <main>
