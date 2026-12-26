@@ -62,14 +62,16 @@ const close = (s) => new Promise((resolve) => { s.closeAllConnections?.(); s.clo
     await d.getByLabel('Name', { exact: true }).fill(name);
     await d.getByLabel('Address', { exact: true }).fill(url);
     if (on) {
+      await d.getByRole('tab', { name: /Status check/ }).click();
       await d.getByRole('switch', { name: /Check if this app is online/ }).click();
       if (address) await d.getByLabel('Address to check (optional)').fill(address);
-      if (strict) await d.getByLabel(/It answers with success/).check();
+      if (strict) await d.getByRole('button', { name: 'Success only' }).click();
     }
     return d;
   };
 
   let d = await add('Plain', 'plain.example.com');
+  await d.getByRole('tab', { name: /Status check/ }).click();
   check('the status check is off by default', (await d.getByRole('switch', { name: /Check if this app is online/ }).getAttribute('aria-checked')) === 'false');
   check('its options are hidden until it is switched on', !(await d.getByLabel('Address to check (optional)').count()));
   await d.getByRole('button', { name: 'Add app' }).click();
@@ -180,6 +182,7 @@ const close = (s) => new Promise((resolve) => { s.closeAllConnections?.(); s.clo
   await tile('Reachable').hover();
   await page.getByRole('button', { name: 'Edit Reachable' }).click();
   d = page.getByRole('dialog');
+  await d.getByRole('tab', { name: /Status check/ }).click();
   await d.getByRole('switch', { name: /Check if this app is online/ }).click();
   await d.getByRole('button', { name: 'Save changes' }).click();
   await d.waitFor({ state: 'detached' });

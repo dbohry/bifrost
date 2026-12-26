@@ -649,13 +649,13 @@
     padding: 1px 8px;
     border-radius: 10px;
     background: color-mix(in srgb, var(--ok) 18%, transparent);
-    color: var(--ok);
+    /* Text colour, not green or muted: those are too faint at this size in some themes. */
+    color: var(--text);
     font-size: 11px;
     font-weight: 700;
   }
   .badge.off {
     background: var(--icon-bg);
-    color: var(--muted);
   }
   .panel {
     display: flex;
