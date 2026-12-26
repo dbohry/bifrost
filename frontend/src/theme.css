@@ -80,6 +80,8 @@
  * the page. Pinch zoom stays: people who need larger text rely on it.
  */
 html {
+  /* Keep the room for the scrollbar, so content does not shift when a page gets long enough to scroll. */
+  scrollbar-gutter: stable;
   touch-action: manipulation;
 }
 
