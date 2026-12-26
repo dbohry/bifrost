@@ -30,6 +30,20 @@ const check = (name, ok, extra = '') => { console.log((ok ? 'PASS ' : 'FAIL ') +
   check('it starts split by category', (await names()).join() === 'Alpha,Charlie,Echo,Bravo,Delta' && await page.getByRole('heading', { name: 'X' }).isVisible());
   check('the category tabs are shown', await page.getByRole('button', { name: 'Y', exact: true }).isVisible());
 
+  const place = async (p) => JSON.stringify(await p.getByRole('group', { name: 'Layout' }).boundingBox());
+  // wide enough and narrow enough for the tabs to have pushed the buttons around
+  const spots = {};
+  for (const width of [1280, 700, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    spots[width] = await place(page);
+    await layout.getByRole('button', { name: 'All apps' }).click();
+    await page.waitForTimeout(600);
+    check(`the layout switch stays put at ${width}px`, (await place(page)) === spots[width], spots[width] + ' -> ' + (await place(page)));
+    await layout.getByRole('button', { name: 'By category' }).click();
+    await page.waitForTimeout(600);
+  }
+  await page.setViewportSize({ width: 1280, height: 800 });
+
   // switching animates the tiles
   await layout.getByRole('button', { name: 'All apps' }).click();
   const animated = await page.evaluate(() => document.getAnimations().filter((a) => a.effect && a.effect.target && a.effect.target.matches && a.effect.target.matches('[data-app-id]')).length);

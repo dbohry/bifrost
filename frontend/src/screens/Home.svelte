@@ -176,9 +176,6 @@
           <span class="red" aria-hidden="true"></span>Offline · {offline.length}
         </button>
       {/if}
-      {#if apps.loaded && apps.categories.length > 1 && !searching && !flat && !showOffline}
-        <CategoryTabs categories={apps.categories} selected={activeTab} onselect={(name) => (tab = name)} />
-      {/if}
       {#if apps.loaded && count > 1}
         <div class="views" role="group" aria-label="Layout">
           <button type="button" aria-pressed={!flat} onclick={() => choose('grouped')}>
@@ -197,6 +194,10 @@
         </button>
       {/if}
     </div>
+    <!-- A row of their own: they come and go with the layout, and must not move the buttons above. -->
+    {#if apps.loaded && apps.categories.length > 1 && !searching && !flat && !showOffline}
+      <CategoryTabs categories={apps.categories} selected={activeTab} onselect={(name) => (tab = name)} />
+    {/if}
   </div>
 
   {#if apps.error}
@@ -334,10 +335,10 @@
     gap: 8px;
     max-width: 100%;
   }
-  /* The tabs scroll sideways on a phone instead of wrapping. */
-  .controls :global(.tabs) {
+  /* The tabs scroll sideways instead of wrapping. */
+  .hello :global(.tabs) {
+    flex: 1 1 100%;
     min-width: 0;
-    max-width: 100%;
   }
   .edit-toggle {
     flex-shrink: 0;
@@ -397,6 +398,8 @@
     color: var(--muted);
     font: inherit;
     font-size: 13px;
+    /* The same weight either way: bolding the chosen one would change the width. */
+    font-weight: 600;
     cursor: pointer;
   }
   .views button:hover {
@@ -405,7 +408,6 @@
   .views button[aria-pressed='true'] {
     background: var(--accent);
     color: var(--on-accent);
-    font-weight: 600;
   }
   .views button:focus-visible {
     outline: 2px solid var(--accent);
@@ -413,14 +415,11 @@
   }
   /* On a phone the icons say enough, and the tabs need the room. */
   @media (max-width: 599px) {
-    /* The tabs get a full row of their own; the other controls go under them. */
     .controls {
       flex: 1 1 100%;
       flex-wrap: wrap;
     }
-    .controls :global(.tabs) {
-      order: -1;
-      flex: 1 1 100%;
+    .hello :global(.tabs) {
       /* Fade the right edge so a cut-off tab reads as "scroll for more". The padding lets the last tab scroll clear of it. */
       padding-right: 32px;
       mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
