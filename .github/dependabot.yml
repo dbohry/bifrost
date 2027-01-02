@@ -16,7 +16,6 @@ updates:
       frontend-minor-patch:
         update-types: [minor, patch]
     ignore:
-      # TypeScript 7 is not supported by the frontend toolchain yet.
       - dependency-name: typescript
         versions: ["7.x"]
 
